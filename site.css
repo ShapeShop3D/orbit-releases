@@ -49,6 +49,7 @@ b { font-weight: 600; color: var(--text); }
 
 /* --- the deck: the app's own window shape -------------------------------------------------------- */
 .deck {
+  overflow: hidden;
   position: relative; max-width: 1240px; margin: 0 auto;
   background: linear-gradient(180deg, rgba(14,20,50,.86), rgba(10,16,42,.92));
   border: 1px solid var(--glass-border); border-radius: var(--radius-large);
