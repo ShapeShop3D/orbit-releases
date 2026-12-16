@@ -35,12 +35,33 @@
   <section class="hero">
     <div class="hero-copy">
       <div class="mark" aria-hidden="true">
-        <img src="assets/orbit-logo.svg" width="96" height="96" alt="">
-        <svg class="ring" viewBox="0 0 320 320">
-          <ellipse class="ring-path" cx="160" cy="160" rx="150" ry="54" transform="rotate(-24 160 160)"/>
-          <g class="satellite" transform="rotate(-24 160 160)">
-            <circle class="satellite-glow" r="16"/>
-            <circle class="satellite-dot" r="7"/>
+        <svg class="mark-svg" viewBox="0 0 340 340">
+          <defs>
+            <!-- the ring's plane: y < 0 is the far side, behind the tile -->
+            <clipPath id="far"><rect x="-220" y="-220" width="440" height="220"/></clipPath>
+            <clipPath id="near"><rect x="-220" y="0" width="440" height="220"/></clipPath>
+            <path id="orbit" d="M -150 0 A 150 54 0 1 1 150 0 A 150 54 0 1 1 -150 0"/>
+            <linearGradient id="ringShine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#dbe7ff"/><stop offset="0.5" stop-color="#6f95ff"/><stop offset="1" stop-color="#dbe7ff"/>
+            </linearGradient>
+            <radialGradient id="satGlow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#9fbcff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g transform="translate(170 170) rotate(-24)">
+            <path class="ring-far" d="M -150 0 A 150 54 0 0 1 150 0"/>
+            <g clip-path="url(#far)">
+              <g class="sat-trail"><circle r="3.5"/><animateMotion dur="14s" begin="-0.45s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat-trail"><circle r="4.5"/><animateMotion dur="14s" begin="-0.22s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat"><circle class="sat-glow" r="22"/><circle class="sat-dot" r="7"/><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+            </g>
+            <g class="tile" transform="rotate(24)">
+              <image href="assets/orbit-logo.svg" x="-78" y="-78" width="156" height="156"/>
+            </g>
+            <path class="ring-near" d="M 150 0 A 150 54 0 0 1 -150 0"/>
+            <g clip-path="url(#near)">
+              <g class="sat-trail"><circle r="3.5"/><animateMotion dur="14s" begin="-0.45s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat-trail"><circle r="4.5"/><animateMotion dur="14s" begin="-0.22s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat"><circle class="sat-glow" r="22"/><circle class="sat-dot" r="7"/><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+            </g>
           </g>
         </svg>
       </div>
@@ -66,32 +87,32 @@
     </figure>
   </section>
 
-  <section class="points" aria-label="What Orbit does">
-    <div class="point">
+  <section class="points reveal" aria-label="What Orbit does">
+    <div class="point" style="--i:0">
       <h2>RDP done properly</h2>
       <p>Hardware-accelerated H.264 where the server offers it, dynamic resolution as you resize, full screen on one monitor or on all of them, sound both ways, clipboard and shared folders.</p>
     </div>
-    <div class="point">
+    <div class="point" style="--i:1">
       <h2>Secure by default</h2>
       <p>TLS with certificate checks you can see, network level authentication, and passwords kept in your system's keyring or an encrypted vault. Nothing is stored in plain text.</p>
     </div>
-    <div class="point">
+    <div class="point" style="--i:2">
       <h2>VNC too</h2>
       <p>Tight, ZRLE and the other encodings, VeNCrypt TLS, classic password sign-in and the clipboard. Keys arrive as what they mean on your keyboard, so layouts just match.</p>
     </div>
-    <div class="point">
+    <div class="point" style="--i:3">
       <h2>Yours to keep</h2>
       <p>Free software under the GPL. Connections stay on your computer, nothing phones home, and the only thing Orbit asks the internet is whether a newer version is out.</p>
     </div>
   </section>
 
-  <section class="downloads" id="downloads">
+  <section class="downloads reveal" id="downloads">
     <div class="section-head">
       <h2>Downloads</h2>
       <p class="version-line" id="version-line">Looking up the latest release…</p>
     </div>
     <div class="dl-groups" id="dl-groups">
-      <div class="dl-group" data-os="linux">
+      <div class="dl-group" data-os="linux" style="--i:0">
         <h3>Linux</h3>
         <ul class="dl-list">
           <li data-kind="appimage"><span class="dl-name">AppImage</span><span class="dl-note">Runs on any 64-bit distribution. Make it executable and open it.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
@@ -99,14 +120,14 @@
           <li data-kind="rpm"><span class="dl-name">RPM</span><span class="dl-note">Fedora 45 and other RPM distributions with Qt 6 and FreeRDP 3.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
         </ul>
       </div>
-      <div class="dl-group" data-os="windows">
+      <div class="dl-group" data-os="windows" style="--i:1">
         <h3>Windows</h3>
         <ul class="dl-list">
           <li data-kind="windows-setup"><span class="dl-name">Installer</span><span class="dl-note">Installs for your user only, no administrator prompt. Windows 10 and 11, 64-bit.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
           <li data-kind="windows-zip"><span class="dl-name">Portable zip</span><span class="dl-note">Unzip anywhere and run Orbit.exe. Nothing is written outside its folder.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
         </ul>
       </div>
-      <div class="dl-group" data-os="mac">
+      <div class="dl-group" data-os="mac" style="--i:2">
         <h3>macOS</h3>
         <ul class="dl-list">
           <li data-kind="macos-arm64"><span class="dl-name">Apple silicon</span><span class="dl-note">M1 and later. Open the disk image and drag Orbit to Applications.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
@@ -117,22 +138,22 @@
     <p class="source-line" id="source-line">Every release also carries its source code, and the <a href="https://github.com/ShapeShop3D/orbit-releases/releases" rel="noopener">release notes</a> say what changed.</p>
   </section>
 
-  <section class="after" id="after">
+  <section class="after reveal" id="after">
     <h2>After you download</h2>
     <dl class="after-list">
-      <div>
+      <div style="--i:0">
         <dt>Windows</dt>
         <dd>The installer is not signed yet, so SmartScreen says "Windows protected your PC" the first time. Choose <b>More info</b>, then <b>Run anyway</b>. The portable zip needs nothing.</dd>
       </div>
-      <div>
+      <div style="--i:1">
         <dt>macOS</dt>
         <dd>The app is not notarised yet, so macOS refuses it on the first open. Go to <b>System Settings → Privacy &amp; Security</b> and choose <b>Open Anyway</b>, once per version. The macOS builds come from CI and have not been tried by a person.</dd>
       </div>
-      <div>
+      <div style="--i:2">
         <dt>Linux</dt>
         <dd>AppImage: right-click → Properties → allow executing, or <code>chmod +x Orbit-*.AppImage</code>, then open it. Flatpak: <code>flatpak install orbit-*.flatpak</code>. RPM: <code>sudo dnf install ./orbit-*.rpm</code>. On Wayland, full screen hands Alt+Tab and Super to the remote computer on KDE, GNOME and sway.</dd>
       </div>
-      <div>
+      <div style="--i:3">
         <dt>Updating</dt>
         <dd>Orbit tells you when a newer version is out and takes you to its download. Your connections and settings stay where they are. You can turn the check off in Settings.</dd>
       </div>

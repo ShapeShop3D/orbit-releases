@@ -115,8 +115,53 @@
     .then((r) => { if (!r || typeof r.tag_name !== "string" || r.draft) throw new Error("none"); applyRelease(r); })
     .catch((e) => noRelease(e.message === "none" ? "The first release is on its way." : "Could not look up the latest version; the links below go to the releases page."));
 
-  // the orbs lean towards the pointer, as the app's backdrop does
+  // the sky: a few dozen stars, each with its own twinkle
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sky = document.querySelector(".sky");
+  if (sky) {
+    const frag = document.createDocumentFragment();
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (let i = 0; i < 70; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      const size = 1 + Math.round(rnd() * 1.5);
+      star.style.left = (rnd() * 100).toFixed(2) + "%";
+      star.style.top = (rnd() * 100).toFixed(2) + "%";
+      star.style.width = star.style.height = size + "px";
+      star.style.setProperty("--t", (2.5 + rnd() * 4).toFixed(2) + "s");
+      star.style.setProperty("--d", (-rnd() * 6).toFixed(2) + "s");
+      frag.appendChild(star);
+    }
+    sky.appendChild(frag);
+  }
+
+  // sections settle in as they come into view
+  const revealed = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealed.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
+    revealed.forEach((el) => io.observe(el));
+  }
+
+  // the screenshot tilts towards the pointer while it is over the hero
+  const frame = document.querySelector(".shot-frame");
+  const hero = document.querySelector(".hero");
+  if (frame && hero && !reduced && window.matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+      frame.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { frame.style.removeProperty("--ry"); frame.style.removeProperty("--rx"); });
+  }
+
+  // the orbs lean towards the pointer, as the app's backdrop does
   if (!reduced && window.matchMedia("(hover: hover)").matches) {
     const orbs = [document.querySelector(".orb-a"), document.querySelector(".orb-b"), document.querySelector(".orb-c")];
     const depth = [24, 16, 10];
