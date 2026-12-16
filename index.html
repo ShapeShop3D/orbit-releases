@@ -44,14 +44,15 @@
             <linearGradient id="ringShine" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#dbe7ff"/><stop offset="0.5" stop-color="#6f95ff"/><stop offset="1" stop-color="#dbe7ff"/>
             </linearGradient>
-            <linearGradient id="tailFade" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="0.35" stop-color="#b9d0ff" stop-opacity=".45"/><stop offset="1" stop-color="#6f95ff" stop-opacity="0"/></linearGradient>
             <radialGradient id="satGlow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#9fbcff" stop-opacity="0"/></radialGradient>
           </defs>
           <g transform="translate(170 170) rotate(-24)">
             <path class="ring-far" d="M -150 0 A 150 54 0 0 1 150 0"/>
             <g clip-path="url(#far)">
 
-              <g class="sat"><path class="sat-tail" d="M 0 -5.5 C -22 -4.5 -48 -2.5 -82 0 C -48 2.5 -22 4.5 0 5.5 Z"/><circle class="sat-glow" r="18"/><circle class="sat-dot" r="6"/><animateMotion dur="14s" rotate="auto" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat-trail"><circle r="3.5"/><animateMotion dur="14s" begin="-13.55s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat-trail"><circle r="4.5"/><animateMotion dur="14s" begin="-13.78s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat"><circle class="sat-glow" r="22"/><circle class="sat-dot" r="7"/><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
             </g>
             <g class="tile" transform="rotate(24)">
               <image href="assets/orbit-logo.svg" x="-78" y="-78" width="156" height="156"/>
@@ -59,7 +60,9 @@
             <path class="ring-near" d="M 150 0 A 150 54 0 0 1 -150 0"/>
             <g clip-path="url(#near)">
 
-              <g class="sat"><path class="sat-tail" d="M 0 -5.5 C -22 -4.5 -48 -2.5 -82 0 C -48 2.5 -22 4.5 0 5.5 Z"/><circle class="sat-glow" r="18"/><circle class="sat-dot" r="6"/><animateMotion dur="14s" rotate="auto" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat-trail"><circle r="3.5"/><animateMotion dur="14s" begin="-13.55s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat-trail"><circle r="4.5"/><animateMotion dur="14s" begin="-13.78s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+              <g class="sat"><circle class="sat-glow" r="22"/><circle class="sat-dot" r="7"/><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
             </g>
           </g>
         </svg>
