@@ -83,9 +83,7 @@ b { font-weight: 600; color: var(--text); }
 .ring-near { fill: none; stroke: url(#ringShine); stroke-width: 2.5; stroke-linecap: round; }
 .sat-dot { fill: #fff; }
 .sat-glow { fill: url(#satGlow); opacity: .9; }
-.sat-trail circle { fill: #c8d8ff; }
-.sat-trail:nth-child(1) circle { opacity: .25; }
-.sat-trail:nth-child(2) circle { opacity: .5; }
+.sat-tail { fill: url(#tailFade); }
 @keyframes float { 0%, 100% { transform: rotate(24deg) translateY(0); } 50% { transform: rotate(24deg) translateY(-6px); } }
 
 h1 { font-size: clamp(38px, 5.2vw, 60px); line-height: 1.04; letter-spacing: -0.025em; animation: rise 700ms 260ms cubic-bezier(.22,.61,.36,1) both; }
