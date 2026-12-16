@@ -1,0 +1,158 @@
+/* Orbit's download page, drawn with the app's own tokens (ui/qml/Theme.qml): a night sky with soft accent
+   orbs, one rounded translucent deck, an illuminated 1 px border, Inter. */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("assets/fonts/Inter-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("assets/fonts/Inter-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("assets/fonts/Inter-SemiBold.ttf") format("truetype"); }
+
+:root {
+  --bg-deep: #070B1C;
+  --bg-top: #0A1130;
+  --accent: #3B6CFF;
+  --accent-soft: #6F95FF;
+  --accent-glow: rgba(79, 125, 255, 0.35);
+  --accent-faint: rgba(59, 108, 255, 0.22);
+  --glass-fill: rgba(20, 30, 70, 0.55);
+  --glass-raised: rgba(32, 46, 98, 0.7);
+  --glass-border: rgba(159, 188, 255, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.10);
+  --control-fill: rgba(255, 255, 255, 0.06);
+  --control-hover: rgba(255, 255, 255, 0.10);
+  --separator: rgba(255, 255, 255, 0.08);
+  --text: #EAF0FF;
+  --text-muted: #8FA3D1;
+  --text-faint: #5E6F99;
+  --success: #3DDC97;
+  --radius-large: 24px;
+  --radius-medium: 18px;
+  --radius-control: 10px;
+  --deck-pad: clamp(24px, 5vw, 72px);
+  --motion: 180ms;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg-deep); color: var(--text); font: 400 17px/1.55 Inter, "Segoe UI", "Noto Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; padding: clamp(14px, 3vw, 36px); position: relative; overflow-x: hidden; }
+a { color: var(--accent-soft); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+code { font: 500 0.92em/1 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; color: var(--text); background: var(--control-fill); padding: 2px 7px; border-radius: 6px; }
+b { font-weight: 600; color: var(--text); }
+
+/* --- the sky: fixed, with three orbs that drift towards the pointer (the app's backdrop) ------------ */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-deep) 100%); }
+.orb { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; transition: transform 900ms cubic-bezier(.22,.61,.36,1); }
+.orb-a { width: 56vmax; height: 56vmax; left: -18vmax; top: -22vmax; background: radial-gradient(circle, rgba(59,108,255,.55), rgba(59,108,255,0) 70%); }
+.orb-b { width: 48vmax; height: 48vmax; right: -16vmax; bottom: -20vmax; background: radial-gradient(circle, rgba(74,54,170,.55), rgba(74,54,170,0) 70%); }
+.orb-c { width: 30vmax; height: 30vmax; left: 52vw; top: -14vmax; background: radial-gradient(circle, rgba(79,125,255,.35), rgba(79,125,255,0) 70%); }
+
+/* --- the deck: the app's own window shape -------------------------------------------------------- */
+.deck {
+  position: relative; max-width: 1240px; margin: 0 auto;
+  background: linear-gradient(180deg, rgba(14,20,50,.86), rgba(10,16,42,.92));
+  border: 1px solid var(--glass-border); border-radius: var(--radius-large);
+  box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.2) inset;
+  padding: 0 var(--deck-pad) var(--deck-pad);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  animation: settle 700ms cubic-bezier(.22,.61,.36,1) both;
+}
+.deck::before { content: ""; position: absolute; left: var(--radius-large); right: var(--radius-large); top: 0; height: 1px; background: var(--glass-highlight); }
+@keyframes settle { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* top bar, as the app's own: brand on the left, a few quiet links */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0 8px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 600; font-size: 22px; }
+.brand:hover { text-decoration: none; }
+.brand img { border-radius: 9px; }
+.top-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.top-nav a { color: var(--text-muted); padding: 8px 14px; border-radius: 999px; font-size: 15px; transition: background var(--motion), color var(--motion); }
+.top-nav a:hover { background: var(--control-fill); color: var(--text); text-decoration: none; }
+
+/* --- hero ---------------------------------------------------------------------------------------- */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(32px, 6vw, 72px) 0 clamp(36px, 6vw, 80px); }
+.hero-copy { max-width: 36rem; }
+.mark { position: relative; width: 150px; height: 150px; margin: 0 0 28px -27px; }
+.mark img { position: absolute; left: 27px; top: 27px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.5)); }
+.ring { position: absolute; inset: -40px; width: 230px; height: 230px; overflow: visible; }
+.ring-path { fill: none; stroke: rgba(159,188,255,.35); stroke-width: 1.5; }
+.satellite { transform-box: fill-box; }
+.satellite-dot { fill: #fff; }
+.satellite-glow { fill: #fff; opacity: .18; }
+/* the satellite follows the ellipse: offset-path keeps it on the same ring the mark draws */
+.satellite circle { offset-path: path("M 10 160 A 150 54 0 1 1 310 160 A 150 54 0 1 1 10 160"); offset-rotate: 0deg; animation: orbit 14s linear infinite; }
+.satellite-glow { animation-delay: 0s; }
+@keyframes orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+h1 { font-size: clamp(38px, 5.2vw, 60px); line-height: 1.04; letter-spacing: -0.025em; }
+.lead { margin-top: 20px; font-size: clamp(17px, 1.4vw, 19px); color: var(--text-muted); max-width: 32rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; align-items: stretch; }
+.button { display: inline-flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 60px; padding: 10px 22px; border-radius: 14px; border: 1px solid var(--glass-border); color: var(--text); background: var(--control-fill); transition: background var(--motion), border-color var(--motion), box-shadow var(--motion), transform var(--motion); }
+.button:hover { text-decoration: none; background: var(--control-hover); transform: translateY(-1px); }
+.button.primary { background: linear-gradient(180deg, #4E7BFF, #3B6CFF); border-color: rgba(159,188,255,.45); box-shadow: 0 10px 30px var(--accent-glow); min-width: 260px; }
+.button.primary:hover { box-shadow: 0 14px 36px var(--accent-glow), 0 0 0 3px var(--accent-faint); background: linear-gradient(180deg, #5A85FF, #4473FF); }
+.button.primary[aria-disabled="true"] { opacity: .7; pointer-events: none; }
+.button-label { font-weight: 600; font-size: 17px; }
+.button-meta { font-size: 13px; color: rgba(234,240,255,.8); }
+.button.quiet { justify-content: center; color: var(--text); padding-inline: 18px; }
+.fine { margin-top: 14px; font-size: 14px; color: var(--text-faint); min-height: 1.5em; }
+
+.shot { margin: 0; }
+.shot-frame { border-radius: var(--radius-large); border: 1px solid var(--glass-border); background: var(--bg-deep); overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 4px rgba(59,108,255,.08); position: relative; transform: perspective(1600px) rotateY(-4deg) rotateX(1.5deg); transition: transform 900ms cubic-bezier(.22,.61,.36,1); }
+.shot:hover .shot-frame { transform: perspective(1600px) rotateY(0deg) rotateX(0deg); }
+.shot-frame::before { content: ""; position: absolute; left: var(--radius-large); right: var(--radius-large); top: 0; height: 1px; background: var(--glass-highlight); z-index: 1; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: 14px; font-size: 14px; color: var(--text-faint); text-align: center; }
+
+/* --- what Orbit does: four short statements, two columns, no boxes ------------------------------- */
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; padding: 40px 0 56px; border-top: 1px solid var(--separator); }
+.point h2 { font-size: 19px; margin-bottom: 8px; }
+.point p { color: var(--text-muted); font-size: 16px; max-width: 34rem; }
+
+/* --- downloads: three groups, a list each --------------------------------------------------------- */
+.downloads { padding: 48px 0 24px; border-top: 1px solid var(--separator); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 28px; }
+.section-head h2, .after h2 { font-size: 30px; letter-spacing: -0.02em; }
+.version-line { color: var(--text-muted); font-size: 15px; }
+.version-line .v { color: var(--text); font-weight: 600; }
+.dl-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.dl-group { background: var(--glass-fill); border: 1px solid var(--glass-border); border-radius: var(--radius-medium); padding: 20px 22px 8px; position: relative; transition: border-color var(--motion), box-shadow var(--motion); }
+.dl-group::before { content: ""; position: absolute; left: var(--radius-medium); right: var(--radius-medium); top: 0; height: 1px; background: var(--glass-highlight); }
+.dl-group.yours { border-color: rgba(59,108,255,.55); box-shadow: 0 0 0 3px var(--accent-glow); }
+.dl-group h3 { font-size: 17px; display: flex; align-items: center; gap: 10px; }
+.dl-group.yours h3::after { content: "this computer"; font-size: 12px; font-weight: 500; color: var(--accent-soft); background: var(--accent-faint); padding: 3px 9px; border-radius: 999px; }
+.dl-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.dl-list li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name link" "note link"; column-gap: 14px; padding: 14px 0; border-top: 1px solid var(--separator); align-items: center; }
+.dl-name { grid-area: name; font-weight: 500; }
+.dl-note { grid-area: note; color: var(--text-muted); font-size: 14px; margin-top: 2px; }
+.dl-link { grid-area: link; align-self: center; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--glass-border); color: var(--text); font-size: 14px; font-weight: 500; background: var(--control-fill); white-space: nowrap; transition: background var(--motion), border-color var(--motion); }
+.dl-link:hover { background: var(--control-hover); border-color: rgba(159,188,255,.5); text-decoration: none; }
+.dl-link .size { color: var(--text-muted); font-weight: 400; margin-left: 6px; }
+.dl-list li.missing .dl-link { opacity: .55; }
+.source-line { margin-top: 22px; color: var(--text-muted); font-size: 15px; }
+
+/* --- after you download ---------------------------------------------------------------------------- */
+.after { padding: 48px 0 24px; border-top: 1px solid var(--separator); }
+.after-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin: 28px 0 0; }
+.after-list dt { font-weight: 600; margin-bottom: 6px; }
+.after-list dd { margin: 0; color: var(--text-muted); font-size: 16px; }
+
+.foot { padding-top: 36px; margin-top: 24px; border-top: 1px solid var(--separator); color: var(--text-faint); font-size: 14px; display: grid; gap: 12px; }
+.foot-links { display: flex; gap: 20px; }
+
+/* --- narrow screens ------------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; }
+  .shot-frame { transform: none; }
+  .dl-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .points, .after-list { grid-template-columns: 1fr; }
+  .top { flex-direction: column; align-items: flex-start; }
+  .mark { margin-left: -20px; }
+  .dl-list li { grid-template-columns: 1fr; grid-template-areas: "name" "note" "link"; row-gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck, .satellite circle { animation: none; }
+  .orb, .shot-frame, .button { transition: none; }
+}

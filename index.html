@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit — remote desktop for Linux, Windows and macOS</title>
+<meta name="description" content="Orbit connects to Windows PCs and servers over RDP, and to anything that speaks VNC. Download it for Linux, Windows or macOS.">
+<meta property="og:title" content="Orbit — remote desktop">
+<meta property="og:description" content="Fast, secure remote desktop for Linux, Windows and macOS. RDP and VNC.">
+<meta property="og:image" content="https://shapeshop3d.github.io/orbit-releases/assets/dashboard.png">
+<link rel="icon" href="assets/orbit-logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+</div>
+
+<main class="deck" id="deck">
+  <header class="top">
+    <a class="brand" href="#" aria-label="Orbit">
+      <img src="assets/orbit-logo.svg" width="34" height="34" alt="">
+      <span>Orbit</span>
+    </a>
+    <nav class="top-nav" aria-label="Page">
+      <a href="#downloads">Downloads</a>
+      <a href="#after">After you download</a>
+      <a href="https://github.com/ShapeShop3D/orbit-releases/releases" rel="noopener">All versions</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="mark" aria-hidden="true">
+        <img src="assets/orbit-logo.svg" width="96" height="96" alt="">
+        <svg class="ring" viewBox="0 0 320 320">
+          <ellipse class="ring-path" cx="160" cy="160" rx="150" ry="54" transform="rotate(-24 160 160)"/>
+          <g class="satellite" transform="rotate(-24 160 160)">
+            <circle class="satellite-glow" r="16"/>
+            <circle class="satellite-dot" r="7"/>
+          </g>
+        </svg>
+      </div>
+      <h1>Your other computers, in one window.</h1>
+      <p class="lead">Orbit connects to Windows PCs and servers over RDP, and to anything that speaks VNC.
+        Fast on slow links, secure by default, and at home on Linux, Windows and macOS.</p>
+
+      <div class="cta" id="cta">
+        <a class="button primary" id="cta-button" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">
+          <span class="button-label" id="cta-label">Download Orbit</span>
+          <span class="button-meta" id="cta-meta">Checking the latest version…</span>
+        </a>
+        <a class="button quiet" href="#downloads" id="cta-other">Other downloads</a>
+      </div>
+      <p class="fine" id="cta-note"></p>
+    </div>
+
+    <figure class="shot">
+      <div class="shot-frame">
+        <img src="assets/dashboard.png" alt="Orbit's dashboard: a sidebar with favourites, recent connections and groups, and a grid of connection cards with their hosts and status." width="1280" height="570">
+      </div>
+      <figcaption>The dashboard: every computer you reach, grouped and searchable.</figcaption>
+    </figure>
+  </section>
+
+  <section class="points" aria-label="What Orbit does">
+    <div class="point">
+      <h2>RDP done properly</h2>
+      <p>Hardware-accelerated H.264 where the server offers it, dynamic resolution as you resize, full screen on one monitor or on all of them, sound both ways, clipboard and shared folders.</p>
+    </div>
+    <div class="point">
+      <h2>Secure by default</h2>
+      <p>TLS with certificate checks you can see, network level authentication, and passwords kept in your system's keyring or an encrypted vault. Nothing is stored in plain text.</p>
+    </div>
+    <div class="point">
+      <h2>VNC too</h2>
+      <p>Tight, ZRLE and the other encodings, VeNCrypt TLS, classic password sign-in and the clipboard. Keys arrive as what they mean on your keyboard, so layouts just match.</p>
+    </div>
+    <div class="point">
+      <h2>Yours to keep</h2>
+      <p>Free software under the GPL. Connections stay on your computer, nothing phones home, and the only thing Orbit asks the internet is whether a newer version is out.</p>
+    </div>
+  </section>
+
+  <section class="downloads" id="downloads">
+    <div class="section-head">
+      <h2>Downloads</h2>
+      <p class="version-line" id="version-line">Looking up the latest release…</p>
+    </div>
+    <div class="dl-groups" id="dl-groups">
+      <div class="dl-group" data-os="linux">
+        <h3>Linux</h3>
+        <ul class="dl-list">
+          <li data-kind="appimage"><span class="dl-name">AppImage</span><span class="dl-note">Runs on any 64-bit distribution. Make it executable and open it.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+          <li data-kind="flatpak"><span class="dl-name">Flatpak bundle</span><span class="dl-note">For Flatpak desktops such as Fedora Silverblue and Bazzite.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+          <li data-kind="rpm"><span class="dl-name">RPM</span><span class="dl-note">Fedora 45 and other RPM distributions with Qt 6 and FreeRDP 3.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+        </ul>
+      </div>
+      <div class="dl-group" data-os="windows">
+        <h3>Windows</h3>
+        <ul class="dl-list">
+          <li data-kind="windows-setup"><span class="dl-name">Installer</span><span class="dl-note">Installs for your user only, no administrator prompt. Windows 10 and 11, 64-bit.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+          <li data-kind="windows-zip"><span class="dl-name">Portable zip</span><span class="dl-note">Unzip anywhere and run Orbit.exe. Nothing is written outside its folder.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+        </ul>
+      </div>
+      <div class="dl-group" data-os="mac">
+        <h3>macOS</h3>
+        <ul class="dl-list">
+          <li data-kind="macos-arm64"><span class="dl-name">Apple silicon</span><span class="dl-note">M1 and later. Open the disk image and drag Orbit to Applications.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+          <li data-kind="macos-x86_64"><span class="dl-name">Intel</span><span class="dl-note">Macs with an Intel processor.</span><a class="dl-link" href="https://github.com/ShapeShop3D/orbit-releases/releases/latest" rel="noopener">Download</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="source-line" id="source-line">Every release also carries its source code, and the <a href="https://github.com/ShapeShop3D/orbit-releases/releases" rel="noopener">release notes</a> say what changed.</p>
+  </section>
+
+  <section class="after" id="after">
+    <h2>After you download</h2>
+    <dl class="after-list">
+      <div>
+        <dt>Windows</dt>
+        <dd>The installer is not signed yet, so SmartScreen says "Windows protected your PC" the first time. Choose <b>More info</b>, then <b>Run anyway</b>. The portable zip needs nothing.</dd>
+      </div>
+      <div>
+        <dt>macOS</dt>
+        <dd>The app is not notarised yet, so macOS refuses it on the first open. Go to <b>System Settings → Privacy &amp; Security</b> and choose <b>Open Anyway</b>, once per version. The macOS builds come from CI and have not been tried by a person.</dd>
+      </div>
+      <div>
+        <dt>Linux</dt>
+        <dd>AppImage: right-click → Properties → allow executing, or <code>chmod +x Orbit-*.AppImage</code>, then open it. Flatpak: <code>flatpak install orbit-*.flatpak</code>. RPM: <code>sudo dnf install ./orbit-*.rpm</code>. On Wayland, full screen hands Alt+Tab and Super to the remote computer on KDE, GNOME and sway.</dd>
+      </div>
+      <div>
+        <dt>Updating</dt>
+        <dd>Orbit tells you when a newer version is out and takes you to its download. Your connections and settings stay where they are. You can turn the check off in Settings.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Orbit is free software under the GPL-3.0-or-later, © 2026 ShapeShop3D and contributors. Built on FreeRDP, LibVNCClient, Qt and OpenSSL. The Windows and macOS packages are unsigned and do not include the OpenH264 codec; the user guide in each release says how to add it.</p>
+    <p class="foot-links"><a href="https://github.com/ShapeShop3D/orbit-releases/releases" rel="noopener">Releases</a> <a href="https://github.com/ShapeShop3D/orbit-releases/issues" rel="noopener">Report a problem</a></p>
+  </footer>
+</main>
+
+<script src="site.js" defer></script>
+</body>
+</html>
